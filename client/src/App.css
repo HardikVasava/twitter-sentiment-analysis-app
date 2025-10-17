@@ -1,0 +1,21 @@
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Add smooth transitions */
+textarea, button {
+  transition: all 0.3s ease-in-out;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+textarea:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4);
+}
+
+/* Animate the progress bar */
+.progress-bar {
+  transition: width 0.4s ease;
+}

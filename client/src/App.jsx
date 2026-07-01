@@ -10,7 +10,18 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const remainingChars = MAX_TWEET_LENGTH - texts.length;
+  const tweetLines = texts
+    .split(/\r?\n/)
+    .map((text) => text.trim())
+    .filter(Boolean);
+  const longestTweetLength = tweetLines.reduce(
+    (maxLength, text) => Math.max(maxLength, text.length),
+    0,
+  );
+  const remainingChars = MAX_TWEET_LENGTH - longestTweetLength;
+  const hasOverlongTweet = tweetLines.some(
+    (text) => text.length > MAX_TWEET_LENGTH,
+  );
 
   const handleInputChange = (event) => {
     setTexts(event.target.value);
@@ -18,7 +29,7 @@ function App() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!texts.trim()) return;
+    if (tweetLines.length === 0 || hasOverlongTweet) return;
 
     setLoading(true);
     setError("");
@@ -26,7 +37,7 @@ function App() {
 
     try {
       const response = await axios.post("http://localhost:5000/predict", {
-        texts: [texts],
+        texts: tweetLines,
       });
       setResults(response.data);
     } catch {
@@ -97,9 +108,8 @@ function App() {
 
         <form onSubmit={handleSubmit} className="mb-6">
           <textarea
-            maxLength={MAX_TWEET_LENGTH}
             className="w-full p-4 mb-2 border border-blue-200 focus:ring-2 focus:ring-blue-400 outline-none rounded-xl resize-none bg-white shadow-sm placeholder-gray-400 text-base sm:text-lg"
-            placeholder="Paste a tweet here, or type one — hashtags, mentions & emojis welcome!"
+            placeholder="Paste one tweet per line - hashtags, mentions & emojis welcome!"
             value={texts}
             onChange={handleInputChange}
             rows="5"
@@ -109,14 +119,22 @@ function App() {
               remainingChars < 20 ? "text-red-500" : "text-gray-500"
             } text-right font-medium`}
           >
-            {remainingChars} characters remaining
+            {hasOverlongTweet
+              ? `${Math.abs(remainingChars)} characters over the per-tweet limit`
+              : `${remainingChars} characters remaining on the longest line`}
           </div>
           <button
             type="submit"
             className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 shadow-md disabled:opacity-60"
-            disabled={loading || !texts.trim()}
+            disabled={
+              loading || tweetLines.length === 0 || hasOverlongTweet
+            }
           >
-            {loading ? "Analyzing..." : "🔍 Analyze Sentiment"}
+            {loading
+              ? "Analyzing..."
+              : `🔍 Analyze ${
+                  tweetLines.length > 1 ? `${tweetLines.length} Tweets` : "Sentiment"
+                }`}
           </button>
         </form>
 
@@ -129,7 +147,7 @@ function App() {
         {results.length > 0 && (
           <div className="mt-8">
             <h2 className="text-2xl sm:text-3xl font-semibold text-gray-700 mb-4 text-center">
-              📊 Analysis Result
+              📊 Analysis Results
             </h2>
             <ul className="space-y-6">
               {results.map((result, index) => {

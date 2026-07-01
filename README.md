@@ -13,6 +13,8 @@ A deep learning-based web application that analyzes the sentiment of Twitter pos
 - [API Documentation](#api-documentation)
 - [Contributing](#contributing)
 
+<a id="overview"></a>
+
 ## 🔍 Overview
 
 This application uses a deep learning model to classify tweets from Twitter as either positive or negative. It involves several key components:
@@ -23,6 +25,8 @@ This application uses a deep learning model to classify tweets from Twitter as e
 - **React Frontend**: A web-based interface for users to input tweets and receive predictions.
 - **Model and Tokenizer Saving**: Save the trained model and tokenizer for future use.
 
+<a id="dataset"></a>
+
 ## 📂 Dataset
 
 The model is trained using the Sentiment140 dataset, which contains 1.6 million labeled tweets categorized into positive (4) and negative (0) sentiments. Each tweet is labeled based on its polarity.
@@ -32,6 +36,7 @@ The model is trained using the Sentiment140 dataset, which contains 1.6 million 
   - `0` - Negative sentiment
   - `4` - Positive sentiment
 
+<a id="tech-stack"></a>
 
 ## 🔧 Tech Stack
 
@@ -41,6 +46,8 @@ The model is trained using the Sentiment140 dataset, which contains 1.6 million 
 | Machine Learning | TensorFlow/Keras, LSTM, Bidirectional LSTM |
 | Backend API | Flask, pickle |
 | Frontend | ReactJS, Axios, TailwindCSS |
+
+<a id="features"></a>
 
 ## ✨ Features
 
@@ -62,8 +69,11 @@ The model is trained using the Sentiment140 dataset, which contains 1.6 million 
 
 - Flask REST API to serve sentiment predictions
 - React frontend with real-time sentiment prediction
+- Batch prediction from one tweet per line in the web interface
 - User-friendly interface with character limit indicator
 - Responsive design using TailwindCSS
+
+<a id="getting-started"></a>
 
 ## 🚀 Getting Started
 
@@ -130,7 +140,7 @@ The API will be available at `http://localhost:5000`
 
 ```bash
 cd client
-npm start
+npm run dev
 ```
 
 The web app will be available at `http://localhost:3000`
@@ -147,6 +157,8 @@ Sequential Model:
 ├── Dense Layer (32 units, ReLU activation)
 └── Output Layer (1 unit, Sigmoid activation)
 ```
+
+<a id="api-documentation"></a>
 
 ## 🔌 API Documentation
 
@@ -188,14 +200,19 @@ Sequential Model:
 - `400` - Invalid input data
 - `500` - Server error
 
+<a id="usage"></a>
+
 ## 🧪 Sample Usage
 
 ### Web Interface
 
 1. Navigate to the Twitter sentiment analyzer app
-2. Type a tweet or paste one in the text box
+2. Type a tweet or paste one tweet per line in the text box
 3. Click "Analyze Sentiment"
 4. View the sentiment classification and confidence score
+
+The multiline input is useful for reviewing small batches from CSV exports,
+moderation queues, or approved TweetClaw/OpenClaw social media workflows.
 
 ### API Usage
 
@@ -213,6 +230,8 @@ response = requests.post('http://localhost:5000/predict', json=data)
 result = response.json()
 print(f"Prediction: {result[0]['label']} with probability: {result[0]['probability']}")
 ```
+
+<a id="contributing"></a>
 
 ## 🤝 Contributing
 
